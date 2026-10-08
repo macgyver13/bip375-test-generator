@@ -56,6 +56,50 @@ test_cases:
     control_override:
       missing_dleq_for_input: 0
 
+  - description: "ecdh coverage: invalid proof in PSBT_IN_SP_DLEQ field"
+    violates: [bip374_dleq]
+    task: "fail_sign"
+    validation_result: "invalid"
+    exclude_material: ["outputs"]
+    inputs:
+      - type: "p2wpkh"
+        amount: 100000
+    outputs:
+      - type: "silent_payment"
+        amount: 95000
+        scan_key_id: "default"
+    scan_keys:
+      - key_id: "default"
+    control_override:
+      invalid_dleq_for_input: 0
+
+  # A co-signer supplied input 0's share with a PSBT_IN_SP_DLEQ proven with the
+  # wrong key. The acting Signer owns input 1, which has no share yet, so no
+  # PSBT_OUT_SCRIPT is set. It is about to complete coverage and compute the
+  # output scripts from input 0's share, so it must verify the proof now, not
+  # only once an output script is set.
+  - description: "ecdh coverage: invalid proof in PSBT_IN_SP_DLEQ field when PSBT_OUT_SCRIPT not set for sp output"
+    violates: [bip374_dleq]
+    task: "fail_sign"
+    validation_result: "invalid"
+    exclude_material: ["outputs"]
+    inputs:
+      - type: "p2wpkh"
+        amount: 100000
+        owner: "foreign"
+        contribute_foreign_share: true
+      - type: "p2wpkh"
+        amount: 10000
+    outputs:
+      - type: "silent_payment"
+        amount: 105000
+        scan_key_id: "default"
+    scan_keys:
+      - key_id: "default"
+    control_override:
+      invalid_dleq_for_input: 0
+      missing_ecdh_for_input: 1
+
   - description: "ecdh coverage: missing PSBT_GLOBAL_SP_DLEQ field when PSBT_GLOBAL_SP_ECDH_SHARE set"
     violates: [bip374_dleq]
     task: "fail_sign"
@@ -74,23 +118,6 @@ test_cases:
       use_global_ecdh: true
       missing_global_dleq: true
 
-  - description: "ecdh coverage: invalid proof in PSBT_IN_SP_DLEQ field"
-    violates: [bip374_dleq]
-    task: "fail_sign"
-    validation_result: "invalid"
-    exclude_material: ["outputs"]
-    inputs:
-      - type: "p2wpkh"
-        amount: 100000
-    outputs:
-      - type: "silent_payment"
-        amount: 95000
-        scan_key_id: "default"
-    scan_keys:
-      - key_id: "default"
-    control_override:
-      invalid_dleq_for_input: 0
-
   - description: "ecdh coverage: invalid proof in PSBT_GLOBAL_SP_DLEQ field"
     violates: [bip374_dleq]
     task: "fail_sign"
@@ -108,6 +135,63 @@ test_cases:
     control_override:
       use_global_ecdh: true
       invalid_global_dleq: true
+
+  # The global form of the per-input vector above. PSBT_GLOBAL_SP_DLEQ is proven
+  # with the wrong key and no PSBT_OUT_SCRIPT is set yet. BIP-375 has the Signer
+  # verify "the global DLEQ proof if it is set" with no condition on which keys
+  # it holds, so owning the only input does not excuse the check. The input is
+  # left unsigned, since a signature before the script is set fails the signing
+  # order check first.
+  - description: "ecdh coverage: invalid proof in PSBT_GLOBAL_SP_DLEQ field when PSBT_OUT_SCRIPT not set for sp output"
+    violates: [bip374_dleq]
+    task: "fail_sign"
+    validation_result: "invalid"
+    exclude_material: ["outputs"]
+    inputs:
+      - type: "p2wpkh"
+        amount: 100000
+        skip_signing: true
+    outputs:
+      - type: "silent_payment"
+        amount: 95000
+        scan_key_id: "default"
+    scan_keys:
+      - key_id: "default"
+    control_override:
+      use_global_ecdh: true
+      invalid_global_dleq: true
+      skip_sp_output_script: true
+
+  # Input 1 is eligible but has no PSBT_IN_BIP32_DERIVATION, and the global
+  # share, its DLEQ proof and the output script are all made from input 0's key,
+  # as a mistake that skipped input 1. Both faults are needed. A Signer that
+  # holds input 1's key finds the proof fails against the sum of both keys.
+  # A party without that key cannot learn input 1's public key and must
+  # reject, not accept the proof against input 0's key alone. With a share
+  # over both keys, a validator that skips input 1 would reject on the proof
+  # and hide that bug.
+  - description: "ecdh coverage: PSBT_GLOBAL_SP_DLEQ proven without input 1 (also missing PSBT_IN_BIP32_DERIVATION)"
+    violates: [bip352_outputs, bip374_dleq, bip375_ecdh]
+    task: "fail_sign"
+    validation_result: "invalid"
+    exclude_material: ["outputs"]
+    inputs:
+      - type: "p2wpkh"
+        amount: 100000
+      - type: "p2wpkh"
+        amount: 10000
+    outputs:
+      - type: "silent_payment"
+        amount: 105000
+        scan_key_id: "default"
+    scan_keys:
+      - key_id: "default"
+    control_override:
+      use_global_ecdh: true
+      missing_ecdh_for_input: 1
+      strip_input_pubkeys_for_input: 1
+      force_partial_ecdh_output_script: true
+      partial_output_script_share_inputs_only: true
 
   - description: "ecdh coverage: missing PSBT_IN_BIP32_DERIVATION field for input when PSBT_IN_SP_DLEQ set"
     violates: [bip352_outputs, bip374_dleq, bip375_ecdh]
