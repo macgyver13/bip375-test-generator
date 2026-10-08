@@ -44,6 +44,7 @@ Significant changes to the vector files from the `v1.1.1` baseline. From the Wor
 | | BIP-352 wallet | Scan and spend keys for an account come from the primary wallet (m/352'/1'/account'/1'/0 and m/352'/1'/account'/0'/0). The default scan key is account 0, and other scan keys, then outputs with their own spend key, take the next accounts in order. |
 | | Funding transactions | Each prevout is paid by a two-output transaction: a P2WPKH change output with a different amount at vout 0 and the spent output at vout 1, so a reader that ignores the prevout index sees the wrong script and amount. Segwit v0 P2WPKH inputs also carry `PSBT_IN_NON_WITNESS_UTXO`. |
 | | | Added invalid “ecdh coverage: P2TR input 1 with a NUMS PSBT_IN_TAP_INTERNAL_KEY that does not tweak to scriptPubKey and no ECDH share”. 23 valid, 29 invalid, 17 workflow steps. |
+| | Hardening | Added invalid “ecdh coverage: invalid proof in PSBT_IN_SP_DLEQ field when PSBT_OUT_SCRIPT not set for sp output”, “ecdh coverage: PSBT_GLOBAL_SP_DLEQ proven without input 1 (also missing PSBT_IN_BIP32_DERIVATION)”, and “input eligibility: non-SIGHASH_ALL signature on input with sp output and PSBT_IN_SIGHASH_TYPE omitted”. `notes` gained “Invalid vectors have PSBT_OUT_SCRIPT set on every sp output unless the description says it is not set.” Invalid “input eligibility: segwit version greater than 1 supplied via PSBT_IN_NON_WITNESS_UTXO with sp output” is renamed “input eligibility: segwit version greater than 1 supplied via PSBT_IN_NON_WITNESS_UTXO when PSBT_OUT_SCRIPT not set for sp output”. 23 valid, 32 invalid, 17 workflow steps. |
 
 ---
 
@@ -354,6 +355,7 @@ Optional section for injecting intentional faults into invalid test cases. Commo
 | `missing_ecdh_for_input_scan_key: {input_index: N, scan_key_id: "key_id"}` | Omit the ECDH share for one input and scan key pair |
 | `force_ecdh_for_input_scan_key: {input_index: N, scan_key_id: "key_id"}` | Also add a per-input ECDH share for one pair whose scan key uses a global share |
 | `force_partial_ecdh_output_script: true` | Set the output script although ECDH coverage is incomplete |
+| `skip_sp_output_script: true` | Leave the output script unset although ECDH coverage is complete |
 | `wrong_sp_label_size: true` | Malform the PSBT_OUT_SP_V0_LABEL field size |
 | `no_sighash_for_input: N` | Omit PSBT_IN_SIGHASH_TYPE for input N |
 | `default_sighash_for_input: N` | Sign P2TR input N with SIGHASH_DEFAULT |
