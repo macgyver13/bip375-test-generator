@@ -2921,7 +2921,7 @@ class TestVectorGenerator:
                 input_keys, sp_keys = "Workflow input keys", "Workflow silent payment scan and spend keys"
             self.test_vectors["notes"] += [
                 f"{input_keys} are BIP32 from the wallets in this file: m/purpose'/1'/0'/branch/index",
-                f"{sp_keys} are BIP-352 from the primary wallet: m/352'/1'/account'/1'/0 and m/352'/1'/account'/0'/0",
+                f"{sp_keys} are BIP-352 from the first wallet in this file: m/352'/1'/account'/1'/0 and m/352'/1'/account'/0'/0",
                 "private_key and public_key are the key at the path (the internal key for P2TR); signers apply any BIP-341 tweak themselves",
             ]
 

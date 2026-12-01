@@ -6,7 +6,7 @@
     "Each vector includes: base64-encoded psbt, description and task",
     "Supplementary material (inputs, outputs, sp_proofs) is included for diagnostics and should not be used for validation",
     "Input keys are BIP32 from the wallets in this file: m/purpose'/1'/0'/branch/index",
-    "Silent payment scan and spend keys are BIP-352 from the primary wallet: m/352'/1'/account'/1'/0 and m/352'/1'/account'/0'/0",
+    "Silent payment scan and spend keys are BIP-352 from the first wallet in this file: m/352'/1'/account'/1'/0 and m/352'/1'/account'/0'/0",
     "private_key and public_key are the key at the path (the internal key for P2TR); signers apply any BIP-341 tweak themselves"
   ],
   "invalid": [
