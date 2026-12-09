@@ -121,7 +121,7 @@ test_cases:
       wrong_sighash_for_input: 1
       no_sighash_for_input: 1
 
-  - description: "input eligibility: non-SIGHASH_ALL signature on taproot input with sp output"
+  - description: "input eligibility: SIGHASH_NONE signature on taproot input with sp output"
     violates: [bip375_sighash_all]
     task: "fail_sign"
     validation_result: "invalid"
@@ -138,7 +138,7 @@ test_cases:
     control_override:
       wrong_sighash_for_input: 0
 
-  - description: "input eligibility: non-SIGHASH_ALL signature on taproot input with sp output and PSBT_IN_SIGHASH_TYPE omitted"
+  - description: "input eligibility: SIGHASH_NONE signature on taproot input with sp output and PSBT_IN_SIGHASH_TYPE omitted"
     violates: [bip375_sighash_all]
     task: "fail_sign"
     validation_result: "invalid"

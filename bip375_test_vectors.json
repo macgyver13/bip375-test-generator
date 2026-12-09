@@ -1126,7 +1126,7 @@
       }
     },
     {
-      "description": "input eligibility: non-SIGHASH_ALL signature on taproot input with sp output",
+      "description": "input eligibility: SIGHASH_NONE signature on taproot input with sp output",
       "task": "fail_sign",
       "psbt": "cHNidP8BAgQCAAAAAQQBAQEFAQEBBgEAAfsEAgAAAAABASughgEAAAAAACJRIDuCsrKpGFMV2m+A2l8G0EQNil4UV/qTOHwtkZyG7IeGAQMEAgAAAAEOIDK0AAhmdvMWZIdGAj2SSE9zMikFwxIPI623nOUKBKbBAQ8EAQAAAAEQBP7///8BE0HerCn/3Y4iE989g7g8gsYsTZYISEb1QKCEPSSmLK3XyGvmS8Xco8Jdk3W6iZuSEmmoULAyD5Le8n5lXU8DUX0KAiEWVTVcqDyXPx2Xzg44Q8hdeJBa8WtNxTG8SI5XIS0jARYZAHPF2gpWAACAAQAAgAAAAIAAAAAAAAAAAAEXIFU1XKg8lz8dl84OOEPIXXiQWvFrTcUxvEiOVyEtIwEWIh0DQ5/CMBgrRv8iAyynri3/MpWMmg0XfHtwlt8NS3FB6yEhAqu54pQsBDDBgEn6c4jYzkGndQ7sNPYVPK4taYckMT5ZIh4DQ5/CMBgrRv8iAyynri3/MpWMmg0XfHtwlt8NS3FB6yFAFSgxUUzl1rkjoLLpsru0TgmcjYx7+t3TgshEhMPmZmCeliHSAqJ0SJUGfe6suc4pfG/6n6dEFhmCeBNLucE0fwABAwgYcwEAAAAAAAEEIlEg70eChIoVMpou3Gn5iupGoD/i2js/h6QItJQTk9q69gcBCUIDQ5/CMBgrRv8iAyynri3/MpWMmg0XfHtwlt8NS3FB6yECgzCFyacW02tGdVLADWqovULjmtvpiwW8IDEQF3GS9wIA",
       "supplementary": {
@@ -1147,7 +1147,7 @@
       }
     },
     {
-      "description": "input eligibility: non-SIGHASH_ALL signature on taproot input with sp output and PSBT_IN_SIGHASH_TYPE omitted",
+      "description": "input eligibility: SIGHASH_NONE signature on taproot input with sp output and PSBT_IN_SIGHASH_TYPE omitted",
       "task": "fail_sign",
       "psbt": "cHNidP8BAgQCAAAAAQQBAQEFAQEBBgEAAfsEAgAAAAABASughgEAAAAAACJRIDuCsrKpGFMV2m+A2l8G0EQNil4UV/qTOHwtkZyG7IeGAQ4gMrQACGZ28xZkh0YCPZJIT3MyKQXDEg8jrbec5QoEpsEBDwQBAAAAARAE/v///wETQd6sKf/djiIT3z2DuDyCxixNlghIRvVAoIQ9JKYsrdfIa+ZLxdyjwl2TdbqJm5ISaahQsDIPkt7yfmVdTwNRfQoCIRZVNVyoPJc/HZfODjhDyF14kFrxa03FMbxIjlchLSMBFhkAc8XaClYAAIABAACAAAAAgAAAAAAAAAAAARcgVTVcqDyXPx2Xzg44Q8hdeJBa8WtNxTG8SI5XIS0jARYiHQNDn8IwGCtG/yIDLKeuLf8ylYyaDRd8e3CW3w1LcUHrISECq7nilCwEMMGASfpziNjOQad1Duw09hU8ri1phyQxPlkiHgNDn8IwGCtG/yIDLKeuLf8ylYyaDRd8e3CW3w1LcUHrIUAVKDFRTOXWuSOgsumyu7ROCZyNjHv63dOCyESEw+ZmYJ6WIdIConRIlQZ97qy5zil8b/qfp0QWGYJ4E0u5wTR/AAEDCBhzAQAAAAAAAQQiUSDvR4KEihUymi7cafmK6kagP+LaOz+HpAi0lBOT2rr2BwEJQgNDn8IwGCtG/yIDLKeuLf8ylYyaDRd8e3CW3w1LcUHrIQKDMIXJpxbTa0Z1UsANaqi9QuOa2+mLBbwgMRAXcZL3AgA=",
       "supplementary": {
