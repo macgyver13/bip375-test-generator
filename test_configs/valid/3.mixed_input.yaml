@@ -13,7 +13,7 @@ test_cases:
         multisig_pubkey_count: 2
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 245000
         scan_key_id: "default"
     scan_keys:
       - key_id: "default"
@@ -32,7 +32,7 @@ test_cases:
         multisig_pubkey_count: 2
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 245000
         scan_key_id: "default"
     scan_keys:
       - key_id: "default"
@@ -50,7 +50,7 @@ test_cases:
         amount: 100000
     outputs:
       - type: "silent_payment"
-        amount: 9500
+        amount: 105000
         scan_key_id: "default"
 
   # BIP-352 takes a P2PKH input's key only when it is compressed. Input 1's
@@ -85,7 +85,7 @@ test_cases:
         multisig_pubkey_count: 2
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 245000
         scan_key_id: "default"
     scan_keys:
       - key_id: "default"

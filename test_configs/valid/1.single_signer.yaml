@@ -40,7 +40,7 @@ test_cases:
         count: 2
     outputs:
       - type: "silent_payment"
-        amount: 95000
+        amount: 195000
         scan_key_id: "default"
     scan_keys:
       - key_id: "default"
@@ -57,7 +57,7 @@ test_cases:
         count: 2
     outputs:
       - type: "silent_payment"
-        amount: 95000
+        amount: 195000
         scan_key_id: "default"
     scan_keys:
       - key_id: "default"
@@ -73,10 +73,10 @@ test_cases:
         count: 2
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 197500
         scan_key_id: "recipient_a"
       - type: "silent_payment"
-        amount: 90000
+        amount: 197500
         scan_key_id: "recipient_b"
     scan_keys:
       - key_id: "recipient_a"
@@ -94,7 +94,7 @@ test_cases:
         amount: 200000
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 195000
         scan_key_id: "recipient_a"
     scan_keys:
       - key_id: "recipient_a"
@@ -115,13 +115,13 @@ test_cases:
         amount: 100000
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 198000
         scan_key_id: "recipient_a"
       - type: "silent_payment"
-        amount: 90000
+        amount: 198000
         scan_key_id: "recipient_b"
       - type: "silent_payment"
-        amount: 90000
+        amount: 198000
         scan_key_id: "recipient_c"
     scan_keys:
       - key_id: "recipient_a"

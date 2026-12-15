@@ -45,7 +45,7 @@ test_cases:
         owner: "foreign"  # a co-signer's input; acting party holds only input 0's key
     outputs:
       - type: "silent_payment"
-        amount: 200000
+        amount: 245000
         scan_key_id: "default"
     scan_keys:
       - key_id: "default"
@@ -65,10 +65,10 @@ test_cases:
         contribute_foreign_share: true
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 97500
         scan_key_id: "scan_key_a"
       - type: "silent_payment"
-        amount: 90000
+        amount: 97500
         scan_key_id: "scan_key_b"
     scan_keys:
       - key_id: "scan_key_a"

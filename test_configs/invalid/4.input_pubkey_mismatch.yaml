@@ -158,7 +158,7 @@ test_cases:
         false_nums_leaf: true
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 175000
         scan_key_id: "default"
     scan_keys:
       - key_id: "default"

@@ -41,7 +41,7 @@ test_cases:
         amount: 100000
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 85000
         scan_key_id: "default"
         spend_derivation_suffix: "first"
       - type: "silent_payment"

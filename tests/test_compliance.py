@@ -61,6 +61,7 @@ INVALID_CONFIGS = ROOT / "test_configs" / "invalid"
 
 NUMS_H = bytes.fromhex("50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0")
 
+PSBT_GLOBAL_UNSIGNED_TX = 0x00
 PSBT_GLOBAL_TX_VERSION = 0x02
 PSBT_GLOBAL_FALLBACK_LOCKTIME = 0x03
 PSBT_GLOBAL_TX_MODIFIABLE = 0x06
@@ -1058,6 +1059,26 @@ def _load_violates():
     return found
 
 
+def _fee_and_outputs(psbt):
+    spent = [_spent_output(inp) for inp in psbt.i]
+    if any(txout is None for txout in spent):
+        return None
+    if psbt.version == 0:
+        raw_tx = _one(psbt.g, PSBT_GLOBAL_UNSIGNED_TX)
+        if raw_tx is None:
+            return None
+        tx = CTransaction()
+        tx.deserialize(BytesIO(raw_tx))
+        outputs_total = sum(txout.nValue for txout in tx.vout)
+    else:
+        amounts = [_one(out, PSBT_OUT_AMOUNT) for out in psbt.o]
+        if any(raw is None or len(raw) != 8 for raw in amounts):
+            return None
+        outputs_total = sum(int.from_bytes(raw, "little") for raw in amounts)
+    inputs_total = sum(txout.nValue for txout in spent)
+    return inputs_total - outputs_total, outputs_total
+
+
 def _psbts(vector):
     blobs = [("psbt", vector["psbt"])]
     expected = vector.get("expected") or {}
@@ -1126,6 +1147,31 @@ class ComplianceTest(unittest.TestCase):
                     )
         if failures:
             self.fail("\n".join(failures[:50]))
+
+    def test_fee_under_ten_percent(self):
+        failures = []
+        for name, vectors in self.files.items():
+            for section in ("valid", "workflows", "invalid"):
+                for vector in vectors.get(section, []):
+                    if "jade" in vector:  # Jade device cases, some of them device policy
+                        continue
+                    for label, blob in _psbts(vector):
+                        if not blob:
+                            continue
+                        try:
+                            psbt = PSBT.from_base64(blob)
+                        except Exception:
+                            continue
+                        totals = _fee_and_outputs(psbt)
+                        if totals is None:
+                            continue
+                        fee, outputs_total = totals
+                        if fee <= 0 or outputs_total <= 0 or fee * 10 >= outputs_total:
+                            failures.append(
+                                f"{name} {section} {vector['description']} {label}: fee {fee} vs outputs {outputs_total}"
+                            )
+        if failures:
+            self.fail("\n".join(failures[:40]))
 
     def test_invalid_configs_declare_known_violates(self):
         known = set(PROPERTIES)
