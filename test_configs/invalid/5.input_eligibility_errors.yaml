@@ -34,7 +34,7 @@ test_cases:
         eligible_override: false
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 145000
         scan_key_id: "default"
     scan_keys:
       - key_id: "default"
@@ -92,7 +92,7 @@ test_cases:
         multisig_pubkey_count: 2
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 245000
         scan_key_id: "default"
     scan_keys:
       - key_id: "default"
@@ -113,7 +113,7 @@ test_cases:
         multisig_pubkey_count: 2
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 245000
         scan_key_id: "default"
     scan_keys:
       - key_id: "default"
@@ -221,7 +221,7 @@ test_cases:
         amount: 100000
     outputs:
       - type: "silent_payment"
-        amount: 90000
+        amount: 95000
         scan_key_id: "default"
     scan_keys:
       - key_id: "default"

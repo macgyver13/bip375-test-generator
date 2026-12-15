@@ -37,7 +37,7 @@ test_cases:
         amount: 10000
         scan_key_id: "recipient_c"
       - type: "regular_p2tr"
-        amount: 50000  # Change output
+        amount: 780000  # Change output
     scan_keys:
       - key_id: "recipient_a"
         derivation_suffix: "recipient_a"
